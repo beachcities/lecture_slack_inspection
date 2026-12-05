@@ -1,0 +1,14 @@
+# 任意（費用は自己負担）：OpenAI 版の経路 B（gpt-6-luna の通常の呼び出し）を同じ 354 件で自分で測り、
+# Bedrock 版と言語別に比べる（発注書「3．」(3)「どの言語・どの種類の投稿の精度が変わったか」）。
+# 発注書の参考値は全体の値だけなので、言語別・種類別の差を見たいときに使う。OPENAI_API_KEY（開発用）が要る
+name: "refluna"
+hypothesis: >-
+  自分で測った OpenAI 版の経路 B の全体の値は、発注書の参考値（取りこぼし 9・誤検知 48）に近い。
+  近ければ、言語別の比較の基準として使える
+parent: null
+provider:
+  mode: luna
+  model: gpt-6-luna
+  workers: 4
+repeat: 1
+notes: ""

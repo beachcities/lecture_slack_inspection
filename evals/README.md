@@ -130,6 +130,8 @@ npx promptfoo view
 
 ## 新しい方式を評価する（例: Amazon Bedrock）
 
+> 最終課題 PJT04 では `mode: bedrock`（経路 B を Amazon Bedrock で通す）を足した。実験の回し方と記録の決まりは [EXPERIMENTS.md](EXPERIMENTS.md)
+
 1. `ViolationDetector` に方式を足す（`DETECTION_MODE` の値を増やす）。今の方式は消さない（既存のテストが OpenAI のクライアントを差し替えて動くため）
 2. `promptfoo/harness.py` の `MODELS` に方式と既定のモデルを足す。OpenAI 以外のクライアントを使う場合は、`get_client()` と呼び出しの記録（トークン数・時間）、`PRICES` も足す
 3. `promptfooconfig.yml` の `providers` に、その方式の行を足す（`label` で区別する）

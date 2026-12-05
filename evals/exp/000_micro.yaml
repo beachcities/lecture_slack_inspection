@@ -1,0 +1,12 @@
+# 段 3：Bedrock 版ベースラインの別のモデル（Nova Micro）。段 5 で、費用と精度のどちらを取るかを決める材料にする
+name: "000micro"
+hypothesis: >-
+  Nova Micro は Nova Lite より 1 投稿あたりの費用が下がる（単価がおよそ半分）が、取りこぼしは Nova Lite より増える。
+  差は、規約の読み取りが要る投稿（遠回しな言い方・皮肉など。intent・degree の列で見る）で大きいと考える
+parent: null
+provider:
+  mode: bedrock
+  model: us.amazon.nova-micro-v1:0
+  workers: 4
+repeat: 3
+notes: ""

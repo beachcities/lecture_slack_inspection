@@ -1,0 +1,13 @@
+# 運営が提供する OpenAI 版（新方式）の評価結果。発注書の表の見出しは「新方式（経路 B）の値」
+# 出典：発注書 PJT04 第 1.0 版「4．性能・品質の目標」の参考値（評価用データセット 354 件、全体の値だけ。言語別の値は提供されていない）
+# 発注書の注記：パラメータなどにより値が変わるため、目安として使う
+name: "OpenAI 版（新方式）"
+source: "発注書 PJT04 第 1.0 版「4．」"
+dataset_n: 354
+overall:
+  missed: 9
+  false_alarm: 48
+  recall: 0.941
+  precision: 0.750
+  cost_usd_per_post: 0.000475
+by_language: null

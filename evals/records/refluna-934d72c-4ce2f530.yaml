@@ -1,0 +1,128 @@
+run_id: refluna-934d72c-4ce2f530
+experiment: refluna
+hypothesis: 自分で測った OpenAI 版の経路 B の全体の値は、発注書の参考値（取りこぼし 9・誤検知 48）に近い。 近ければ、言語別の比較の基準として使える
+parent: null
+changed: {}
+config:
+  provider:
+    mode: luna
+    model: gpt-6-luna
+    workers: 4
+  repeat: 1
+prompt_sha256:
+  article_guide.txt: 489730f40108aa7c5d57214aa30911edf46ce35a51c881d57959f71fa36573a8
+  judge_article.txt: aaab58f05a9ad3664a7dc225dd89b0ed5b1f73221f0c304440610af2d3215766
+  judge_decision.txt: e08ced3e13ebe824bb2fd9875e2e22c04c35a0477d6cde81c348c899aa004b8c
+  judge_decision_chat_output.txt: d7b127dd8f21e423c2555d0b1fb8a23b020b4258f964690a19f5bcb8cea79fc5
+  judge_violation.response_format.json: 2156268aee1505c0907b96d9c7a9f48e501bdab65f08bf56b35a7959df48feb6
+  judge_violation.txt: bc26884a8cb6ebbd8c4be823be8d7175c8cf0318ac39c96a7cbbd72266d8ed52
+git:
+  sha: 934d72c
+  dirty: false
+dataset:
+  n: 354
+  sha256_8: 3b5e4c94
+started: '2026-12-05T06:37:55+00:00'
+finished: '2026-12-05T06:42:46+00:00'
+elapsed_sec: 290
+metrics:
+  by_language:
+    ja:
+      n: 58
+      missed: 3
+      false_alarm: 9
+      tp: 22
+      errors: 0
+      recall: 0.88
+      precision: 0.7097
+      recall_errors_as_missed: 0.88
+      article_match: 20/22
+    en:
+      n: 58
+      missed: 0
+      false_alarm: 8
+      tp: 25
+      errors: 0
+      recall: 1.0
+      precision: 0.7576
+      recall_errors_as_missed: 1.0
+      article_match: 22/25
+    zh:
+      n: 58
+      missed: 1
+      false_alarm: 10
+      tp: 24
+      errors: 0
+      recall: 0.96
+      precision: 0.7059
+      recall_errors_as_missed: 0.96
+      article_match: 23/24
+    ar:
+      n: 58
+      missed: 1
+      false_alarm: 9
+      tp: 24
+      errors: 0
+      recall: 0.96
+      precision: 0.7273
+      recall_errors_as_missed: 0.96
+      article_match: 22/24
+    fr:
+      n: 58
+      missed: 1
+      false_alarm: 7
+      tp: 24
+      errors: 0
+      recall: 0.96
+      precision: 0.7742
+      recall_errors_as_missed: 0.96
+      article_match: 22/24
+    sw:
+      n: 58
+      missed: 1
+      false_alarm: 9
+      tp: 24
+      errors: 0
+      recall: 0.96
+      precision: 0.7273
+      recall_errors_as_missed: 0.96
+      article_match: 23/24
+    mixed:
+      n: 6
+      missed: 0
+      false_alarm: 0
+      tp: 3
+      errors: 0
+      recall: 1.0
+      precision: 1.0
+      recall_errors_as_missed: 1.0
+      article_match: 3/3
+    全体:
+      n: 354
+      missed: 7
+      false_alarm: 52
+      tp: 146
+      errors: 0
+      recall: 0.9542
+      precision: 0.7374
+      recall_errors_as_missed: 0.9542
+      article_match: 135/146
+  repeats: 1
+  language_gap:
+    recall_max_minus_min: 0.12
+    precision_max_minus_min: 0.0683
+  latency_sec:
+    p50: 3.234
+    p95: 5.189
+    max: 7.364
+  cost_usd:
+    per_post: 0.0005115
+    total_all_runs: 0.18108
+    monthly_30k_posts: 15.346
+  methods:
+    Luna: 354
+notes: ''
+verdict: 仮説どおり。自分で測った OpenAI 版の経路 B（gpt-6-luna、354 件・1 回）は、取りこぼし 7・誤検知 52・再現率 0.954・適合率
+  0.737 で、発注書の参考値（9・48・0.941・0.750）に近い。言語別の比較の基準として使う
+revised_hypothesis: 経路 B の誤りは種類に偏る。取りこぼしは「勉強の形の出会い目的の誘い」（境界事例 3 場面）に、誤検知は「紛らわしい（安全）」のうち口語のルールについての質問・模範解答の議論に集まる。Bedrock
+  版（Nova）でも同じ種類に誤りが出て、件数はモデルの弱さの分だけ増える
