@@ -1,0 +1,21 @@
+- run_id: refluna-934d72c-4ce2f530
+  experiment: refluna
+  parent: null
+  model: gpt-6-luna
+  dirty: false
+  n: 354
+  missed: 7
+  false_alarm: 52
+  errors: 0
+  recall: 0.9542
+  precision: 0.7374
+  recall_gap: 0.12
+  stability: null
+  cost_per_post: 0.0005115
+  latency_p50: 3.234
+  latency_p95: 5.189
+  hypothesis: 自分で測った OpenAI 版の経路 B の全体の値は、発注書の参考値（取りこぼし 9・誤検知 48）に近い。 近ければ、言語別の比較の基準として使える
+  verdict: 仮説どおり。自分で測った OpenAI 版の経路 B（gpt-6-luna、354 件・1 回）は、取りこぼし 7・誤検知 52・再現率 0.954・適合率
+    0.737 で、発注書の参考値（9・48・0.941・0.750）に近い。言語別の比較の基準として使う
+  revised_hypothesis: 経路 B の誤りは種類に偏る。取りこぼしは「勉強の形の出会い目的の誘い」（境界事例 3 場面）に、誤検知は「紛らわしい（安全）」のうち口語のルールについての質問・模範解答の議論に集まる。Bedrock
+    版（Nova）でも同じ種類に誤りが出て、件数はモデルの弱さの分だけ増える
