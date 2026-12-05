@@ -30,7 +30,8 @@
 
 ### 1-1. Codespace を開く
 
-`beachcities/lecture_slack_inspection` の GitHub の画面で **Code → Codespaces → Create codespace on main**。
+`beachcities/lecture_slack_inspection` の GitHub の画面で、ブランチを `pjt04/stage1-4` に切り替えてから
+**Code → Codespaces → Create codespace on pjt04/stage1-4**（PR #1 を main にマージした後は main で作る）。
 `.devcontainer/devcontainer.json` で Python 3.12・Node.js 22・AWS CLI が入り、依存（pip と `evals/` の npm）も入る。
 
 ### 1-2. AWS にログインする（第 7 回と同じ手順）
@@ -62,13 +63,19 @@ aws bedrock-runtime converse --model-id us.amazon.nova-lite-v1:0 \
 
 ### 1-3. 評価用データを置く
 
-発注者の Google ドライブから評価用データセットを落とし、Codespace の**リポジトリの外**（例：`~/pjt04-data/`）に置く
-（エクスプローラーへのドラッグ＆ドロップで上げられる）。テストケースに変換する。
+発注者の Google ドライブから評価用データセットを落とし、Codespace の `evals/promptfoo/datasets/` に置く
+（このフォルダは `.gitignore` 済みで commit されない。エクスプローラーへのドラッグ＆ドロップで上げられる）。
+zip なら、その場で展開してからテストケースに変換する。
 
 ```bash
-cd evals/promptfoo
-python load_dataset.py ~/pjt04-data/<データセットのファイル名>   # → datasets/testcases.yaml（354 件と出るはず）
+mkdir -p evals/promptfoo/datasets            # 先にフォルダを作り、そこへ zip を上げる
+cd evals/promptfoo/datasets
+python -m zipfile -e <zip のファイル名> .      # zip のときだけ
+ls -R                                          # データセットのファイル（.csv か .jsonl）の名前を確かめる
 cd ..
+python load_dataset.py datasets/<データセットのファイル>   # → datasets/testcases.yaml（354 件と出るはず）
+cd ..
+git status --short                             # 何も出ないこと（データが commit の対象に入っていない）
 ```
 
 ---
