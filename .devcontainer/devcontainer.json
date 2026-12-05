@@ -1,0 +1,13 @@
+{
+  "name": "lecture_slack_inspection (PJT04)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/aws-cli:1": {}
+  },
+  "postCreateCommand": "pip install -r requirements.txt -r lambda/requirements.txt pyyaml && cd evals && npm ci",
+  "containerEnv": {
+    "PROMPTFOO_DISABLE_TELEMETRY": "1",
+    "AWS_REGION": "us-east-1"
+  }
+}

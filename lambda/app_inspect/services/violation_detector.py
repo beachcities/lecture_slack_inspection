@@ -124,7 +124,7 @@ class ViolationDetector:
         mode = mode_raw.strip().lower() if mode_raw else ""
         if not mode:
             mode = "auto"
-        elif mode not in ("auto", "llm_score", "decisions", "luna"):
+        elif mode not in ("auto", "llm_score", "decisions", "luna", "bedrock"):
             logger.warning("Unknown detection mode '%s', falling back to 'auto'", mode_raw)
             mode = "auto"
 
@@ -132,6 +132,8 @@ class ViolationDetector:
             judge_model_norm = (self.judge_model or "").strip().lower()
             if judge_model_norm.startswith("gpt-4o-mini"):
                 resolved_mode = "llm_score"
+            elif "amazon.nova" in judge_model_norm:
+                resolved_mode = "bedrock"
             else:
                 resolved_mode = "decisions"
             logger.info(
@@ -181,6 +183,11 @@ class ViolationDetector:
         elif self.detection_mode == "luna":
             result = self._judge_by_chat_pipeline(text, articles)
             method = "Luna"
+        elif self.detection_mode == "bedrock":
+            # Bedrock には Decisions API に当たる機能が無いので、経路 B（通常の呼び出しで warn/safe と条文の候補を出す）
+            # をそのまま使う。client は services.bedrock_client.BedrockChatClient（chat.completions.create の互換）
+            result = self._judge_by_chat_pipeline(text, articles)
+            method = "Bedrock"
         else:
             result = self._judge_by_llm(text, articles)
             method = "LLM"
